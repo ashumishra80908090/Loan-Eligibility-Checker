@@ -3,19 +3,20 @@ name=input("Enter your name: ")
 print("Welcome",name)
 age=int(input("Enter your age: "))
 if(age>=18 and age<=59):
-    sal=int(input("Enter your sallary: "))
+    sal=int(input("Enter your salary: "))
     if(sal>=25000):
         pan=input("Enter your pancard number: ")
-        pan_pattern= r'^[A-Z]{5}[0-9]{4}[A-Z]'
+        pan_pattern= r'^[A-Z]{5}[0-9]{4}[A-Z]$'
         if re.match(pan_pattern, pan):
-            aaddaar=input("Enter your adar numbe: ")
-            if(aaddaar.isdigit() and len(aaddaar)==12):
-                print("Congratulation you eligible for loan: ",name)
+            aadhar=input("Enter your Aadhar number: ")
+            if(aadhar.isdigit() and len(aadhar)==12):
+                print("Congratulations, you are eligible for loan: ",name)
             else:
-                print("Sorry you are not eligible for loan bacause you have no adar")
+                print("Sorry you are not eligible for loan because you don't have a valid Aadhar")
         else:
-            print("Sorry you are not eligible for loan bacause you have no pan card")
+            print("Sorry you are not eligible for loan because you don't have a valid Pan")
     else:
-        print("Sorry you are not eligible for loan bacause you sallary less then 25000")
+        print("Sorry you are not eligible for loan because your salary is less than 25000")
 else:
-    print("Sorry you are not eligible for loan bacause you age less the 18 year or 60 more")
+    print("Your age is less than 18 years or more than 59 years")
+
